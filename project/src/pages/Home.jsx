@@ -4,43 +4,22 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { useTheme } from "../context/ThemeContext";
 import PixelPortrait from "../components/PixelPortrait";
 
-const TIER = {
-  name: "clamp(3.5rem, 8vw, 6.75rem)",
-  tagline: "clamp(2rem, 4vw, 4.5rem)",
-  smallText: "font-mono text-xs uppercase tracking-[0.3em] md:text-[13px]",
-};
-
 const EASE = [0.16, 1, 0.3, 1];
 
-const fadeUp = (delay = 0, y = 16) => ({
+const fadeUp = (delay = 0, y = 12) => ({
   initial: { opacity: 0, y },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay },
+  transition: { duration: 0.65, delay, ease: EASE },
 });
-
-const Reveal = ({ delay = 0, children, className = "", style }) => (
-  <span className="block overflow-hidden py-[0.06em]">
-    <motion.span
-      initial={{ y: "110%" }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
-      className={`block ${className}`}
-      style={style}
-    >
-      {children}
-    </motion.span>
-  </span>
-);
 
 const Home = () => {
   const { isDarkMode } = useTheme();
   const muted = isDarkMode ? "text-gray-400" : "text-gray-600";
   const ink = isDarkMode ? "text-white" : "text-black";
-  const hairline = isDarkMode ? "border-white/20" : "border-black/20";
-  const outline = isDarkMode ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.7)";
+  const hairline = isDarkMode ? "border-white/15" : "border-black/15";
   const glow = isDarkMode
-    ? "radial-gradient(closest-side at 50% 38%, rgba(148,163,210,0.16), transparent 72%)"
-    : "radial-gradient(closest-side at 50% 38%, rgba(0,0,0,0.07), transparent 72%)";
+    ? "radial-gradient(closest-side at 55% 42%, rgba(148,163,210,0.18), transparent 72%)"
+    : "radial-gradient(closest-side at 55% 42%, rgba(0,0,0,0.08), transparent 72%)";
 
   const links = [
     { to: "/projects", label: "Projects" },
@@ -50,92 +29,86 @@ const Home = () => {
 
   return (
     <main
-      className={`relative min-h-screen overflow-hidden grid-bg ${
+      className={`relative flex min-h-screen overflow-hidden grid-bg ${
         isDarkMode ? "dark-grid" : "light-grid"
       }`}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: EASE }}
-        className="pointer-events-none absolute bottom-0 right-0 z-0 [--photo-h:40vh] max-md:inset-x-0 max-md:flex max-md:justify-center md:right-[11vw] md:[--photo-h:80vh]"
-      >
-        <div className="relative">
-          <div
-            aria-hidden="true"
-            className="absolute -inset-x-[25%] -bottom-[4%] -top-[8%] -z-10"
-            style={{ background: glow }}
-          />
-          <PixelPortrait src="/warish.png" alt="Warish Ali" />
-        </div>
-      </motion.div>
+      <section className="mx-auto grid min-h-screen w-full max-w-6xl grid-cols-1 px-6 pt-24 md:grid-cols-12 md:gap-6 md:pt-12">
+        <div className="z-10 flex flex-col justify-center pb-6 md:col-span-6 md:pb-0">
+          <div className="w-full">
+            <motion.p
+              {...fadeUp(0.08, 8)}
+              className={`mb-4 font-mono text-xs uppercase tracking-[0.28em] opacity-80 md:text-[13px] ${muted}`}
+            >
+              Hi, I&apos;m
+            </motion.p>
 
-      <section className="container-custom relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 pb-[46vh] pt-28 md:pb-16 md:pt-24">
-        <div className="max-w-xl md:max-w-[54%]">
-          <motion.p
-            {...fadeUp(0.1, 8)}
-            className={`mb-4 ${TIER.smallText} ${muted}`}
-          >
-            Hi, I'm
-          </motion.p>
-
-          <motion.h1
-            {...fadeUp(0.2, 24)}
-            className="select-none font-display italic leading-[0.95] tracking-tight"
-            style={{ fontSize: TIER.name }}
-          >
-            <span className={`block ${ink}`}>Warish</span>
-            <span className="block">
-              <span
-                className="text-stroke"
-                style={{ "--stroke-color": isDarkMode ? "#ffffff" : "#000000" }}
-              >
-                Ali
+            <motion.h1
+              {...fadeUp(0.16, 18)}
+              className="select-none whitespace-nowrap font-display italic leading-[0.95] tracking-tight"
+              style={{ fontSize: "clamp(2.85rem, 6.2vw, 5.75rem)" }}
+            >
+              <span className={ink}>Warish</span>{" "}
+              <span>
+                <span
+                  className="text-stroke"
+                  style={{
+                    "--stroke-color": isDarkMode ? "#ffffff" : "#000000",
+                  }}
+                >
+                  Ali
+                </span>
+                <span className="text-accent">.</span>
               </span>
-              <span className="text-accent">.</span>
-            </span>
-          </motion.h1>
+            </motion.h1>
 
-          <motion.p
-            {...fadeUp(0.4)}
-            className={`mt-6 ${TIER.smallText} ${muted}`}
+            <motion.p
+              {...fadeUp(0.28, 10)}
+              className={`mt-5 font-mono text-[11px] uppercase tracking-[0.26em] opacity-80 ${muted}`}
+            >
+              AI/ML &amp; Software Engineer
+            </motion.p>
+
+            <motion.p
+              {...fadeUp(0.36, 10)}
+              className={`mt-3 max-w-md text-sm leading-relaxed md:text-[15px] ${muted}`}
+            >
+              Building practical, intelligent software.
+            </motion.p>
+
+            <motion.nav
+              {...fadeUp(0.46, 10)}
+              aria-label="Primary"
+              className={`mt-8 grid max-w-md grid-cols-3 items-center gap-2 border-t pt-4 sm:gap-4 ${hairline}`}
+            >
+              {links.map((l) => (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  className={`group inline-flex items-center gap-1 text-[13px] font-normal opacity-70 transition-opacity duration-300 hover:opacity-100 md:text-sm ${ink}`}
+                >
+                  <span className="title-underline pb-0.5">{l.label}</span>
+                  <FiArrowUpRight className="h-3 w-3 shrink-0 opacity-75 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </Link>
+              ))}
+            </motion.nav>
+          </div>
+        </div>
+
+        <div className="relative flex items-end justify-center md:col-span-6 md:justify-end">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.95, ease: EASE }}
+            className="relative flex w-full items-end justify-center md:justify-end [--photo-h:48vh] md:[--photo-h:86vh]"
           >
-            AI/ML &amp; Software Engineer
-          </motion.p>
-
-          <motion.div 
-            {...fadeUp(0.9, 0)} 
-            className={`absolute bottom-[14%] right-0 hidden translate-x-[calc(100%+1.25rem)] flex-col items-center gap-3 md:flex ${muted}`}>
-            <span aria-hidden="true" className="h-10 w-px bg-current opacity-40"/>
-            <span className="rotate-180 font-mono text-[10px] uppercase tracking-[0.3em] [writing-mode:vertical-rl]">turning ideas into reality</span>
-            <span aria-hidden="true"className="h-1.5 w-1.5 rounded-full bg-current text-accent"/>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-[18%] -bottom-[4%] -top-[8%] -z-10"
+              style={{ background: glow }}
+            />
+            <PixelPortrait src="/warish.png" alt="Warish Ali" />
           </motion.div>
-
-          <motion.p
-            {...fadeUp(0.5)}
-            className={`mt-4 max-w-lg text-base leading-relaxed md:text-lg ${muted}`}
-          >
-            Engineering student focused on AI/ML and software development. I
-            enjoy learning how intelligent systems work and turning ideas into
-            practical, useful software.
-          </motion.p>
-
-          <motion.nav
-            {...fadeUp(0.65)}
-            aria-label="Primary"
-            className={`mt-8 flex max-w-lg flex-wrap items-center gap-x-8 gap-y-3 border-t pt-5 ${hairline}`}
-          >
-            {links.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className={`group inline-flex items-center gap-1.5 text-base font-medium opacity-70 transition-opacity duration-300 hover:opacity-100 ${ink}`}
-              >
-                {l.label}
-                <FiArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-            ))}
-          </motion.nav>
         </div>
       </section>
     </main>
